@@ -1,0 +1,22 @@
+<div class="auth-container">
+  <div class="auth-card">
+    
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Login to your loan portal</p>
+
+    <div class="form-group">
+      <input type="email" name="email" [(ngModel)]="email" placeholder="Email Address" required>
+    </div>
+
+    <div class="form-group">
+      <input type="password" [(ngModel)]="password" placeholder="Password" required>
+    </div>
+
+    <button class="btn-login" (click)="login()">Login</button>
+
+    <p class="switch">
+      New user? <a routerLink="/register">Register here</a>
+    </p>
+
+  </div>
+</div>

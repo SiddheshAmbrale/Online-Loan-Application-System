@@ -1,0 +1,71 @@
+<div class="admin-container">
+
+    
+
+  <div class="admin-card">
+    <h2>Admin Dashboard</h2>
+    <div class="logout-container">
+        <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User ID</th>
+            <th>Loan Type</th>
+            <th>Amount</th>
+            <th>Tenure</th>
+            <th>Income</th>
+            <th>Status</th>
+            <th>Applied</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let loan of loans">
+            <td>{{ loan.id }}</td>
+            <td>{{ loan.user_id }}</td>
+            <td>{{ loan.loan_type }}</td>
+            <td>₹ {{ loan.amount }}</td>
+            <td>{{ loan.tenure }} months</td>
+            <td>₹ {{ loan.monthly_income }}</td>
+
+            <td>
+              <span 
+                class="status-badge"
+                [ngClass]="{
+                  'approved': loan.status === 'Approved',
+                  'rejected': loan.status === 'Rejected',
+                  'pending': loan.status === 'Pending'
+                }">
+                {{ loan.status }}
+              </span>
+            </td>
+
+            <td>{{ loan.applied_date | date:'short' }}</td>
+
+            <td class="action-buttons">
+              <button 
+                class="approve-btn"
+                (click)="updateStatus(loan.id, 'Approved', loan.user_id)">
+                Approve
+              </button>
+
+              <button 
+                class="reject-btn"
+                (click)="updateStatus(loan.id, 'Rejected', loan.user_id)">
+                Reject
+              </button>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</div>

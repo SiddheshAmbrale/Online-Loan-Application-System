@@ -1,0 +1,28 @@
+<h2>Loan Status</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Loan Type</th>
+      <th>Amount</th>
+      <th>Tenure</th>
+      <th>Status</th>
+      <th>Applied Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let loan of loans">
+      <td>{{ loan.loan_type }}</td>
+      <td>{{ loan.amount }}</td>
+      <td>{{ loan.tenure }}</td>
+      <td [ngClass]="loan.status.toLowerCase()">{{ loan.status }}</td>
+      <td>{{ loan.applied_date | date:'medium' }}</td>
+    </tr>
+    <tr>
+      <td colspan="5" class="back-row">
+        <button class="back-button" (click)="goBack()">← Back</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+

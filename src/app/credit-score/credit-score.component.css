@@ -1,0 +1,70 @@
+.credit-score-container {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 30px;
+  background: linear-gradient(135deg, #1e1e2f, #2c2c44);
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  color: #fff;
+  text-align: center;
+}
+
+.score-card {
+  padding: 20px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+}
+
+.score-text {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.score-message {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* Score categories */
+.score-message.poor,
+.score-fill.poor { color: #f44336; background-color: #f44336; }
+.score-message.fair,
+.score-fill.fair { color: #ff9800; background-color: #ff9800; }
+.score-message.good,
+.score-fill.good { color: #4caf50; background-color: #4caf50; }
+.score-message.excellent,
+.score-fill.excellent { color: #00e676; background-color: #00e676; }
+
+/* Progress Bar */
+.score-bar {
+  width: 100%;
+  height: 25px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.score-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 12px;
+  transition: width 1s ease-in-out;
+}
+
+.loading-text {
+  font-size: 18px;
+  color: #ccc;
+}
+
+.back-button {
+  padding: 8px 20px;
+  margin-top: 15px;
+  background-color: #7eadd3; /* Red */
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}

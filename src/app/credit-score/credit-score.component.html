@@ -1,0 +1,21 @@
+<div class="credit-score-container">
+  <h2>Credit Score</h2>
+
+  <div *ngIf="score !== null; else loading" class="score-card">
+    <p class="score-text">Your Credit Score: <strong>{{ score }}</strong></p>
+
+    <!-- Score message -->
+    <p class="score-message" [ngClass]="getScoreClass()">{{ getScoreMessage() }}</p>
+
+    <!-- Progress bar -->
+    <div class="score-bar">
+      <div class="score-fill" [style.width.%]="score / 900 * 100" [ngClass]="getScoreClass()"></div>
+    </div>
+  </div>
+
+  <ng-template #loading>
+    <p class="loading-text">Loading credit score...</p>
+  </ng-template>
+
+  <button class="back-button" (click)="goBack()">← Back</button>
+</div>

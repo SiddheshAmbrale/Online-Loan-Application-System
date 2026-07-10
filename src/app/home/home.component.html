@@ -1,0 +1,42 @@
+<div class="dashboard-container">
+
+  <div class="logout-container">
+    <button class="logout-button" (click)="logout()">Logout</button>
+  </div>
+
+  <!-- Top Welcome Section -->
+  <div class="welcome-section">
+    <h2>Welcome, <span class="username">{{ userName }}</span></h2>
+    <p>Manage your loans and check your credit score easily.</p>
+  </div>
+
+  <!-- Cards Section -->
+  <div class="card-container">
+
+    <!-- Apply Loan Card -->
+    <div class="dashboard-card apply-loan">
+      <div class="icon">💰</div>
+      <h3>Apply for Loan</h3>
+      <p>Apply for personal, home, or education loan.</p>
+      <button routerLink="/apply-loan">Apply Now</button>
+    </div>
+
+    <!-- Loan Status Card -->
+    <div class="dashboard-card loan-status">
+      <div class="icon">📄</div>
+      <h3>Check Loan Status</h3>
+      <p>Track your loan approval status in real-time.</p>
+      <button routerLink="/loan-status">View Status</button>
+    </div>
+
+    <!-- Credit Score Card -->
+    <div class="dashboard-card credit-score">
+      <div class="icon">📊</div>
+      <h3>Credit Score</h3>
+      <p>Check your current credit score instantly.</p>
+      <button routerLink="/credit-score">Check Score</button>
+    </div>
+
+  </div>
+
+</div>

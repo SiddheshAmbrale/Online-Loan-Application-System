@@ -1,0 +1,48 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Create Account</h2>
+    <p class="subtitle">Apply for loans easily</p>
+
+    <div class="form-group">
+      <input type="text" name="name" #name="ngModel" [(ngModel)]="user.name" placeholder="Full Name" required minlength="3">
+      <div class="error" *ngIf="name.invalid && (name.dirty || name.touched)">
+        <span *ngIf="name.errors?.['required']">Please Enter Name</span>
+        <span *ngIf="name.errors?.['minlength']">Name must be at least 3 characters</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <input type="email" name="email" #email="ngModel" [(ngModel)]="user.email" placeholder="Email Address" required email>
+      <div class="error" *ngIf="email.invalid && (email.dirty || email.touched)">
+          <span *ngIf="email.errors?.['required']">Please Enter Email</span>
+          <span *ngIf="email.errors?.['email']">Enter Valid Email</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <input type="password" name="password" #password="ngModel" minlength="6" [(ngModel)]="user.password" placeholder="Password" required>
+      <div class="error" *ngIf="password.invalid && (password.dirty || password.touched)">
+        <span *ngIf="password.errors?.['required']">Please Enter Password</span>
+        <span *ngIf="password.errors?.['minlength']">Password must be at least 6 characters</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <input type="password"  [(ngModel)]="user2.confirmPassword" placeholder="Confirm Password" required>
+    </div>
+
+    <div class="form-group">
+      <input type="tel" name="mobile" #mobile="ngModel" [(ngModel)]="user.mobile" placeholder="Mobile Number" minlength="10" maxlength="10" pattern="^[6-9][0-9]{9}$" required>
+      <div class="error" *ngIf="mobile.invalid && (mobile.dirty || mobile.touched)"> 
+        <span *ngIf="mobile.errors?.['required']">Please Enter Mobile Number</span>
+        <span *ngIf="mobile.errors?.['minlength']">Enter Valid 10-digit Mobile Number</span>
+      </div>
+    </div>
+
+    <button type="button" class="btn-register" (click)="register()" [disabled]="!user.name || !user.email || !user.password || !user.mobile">Register</button>
+
+    <p class="switch">
+      Already have an account? <a routerLink="/login">Login</a>
+    </p>
+  </div>
+</div>
